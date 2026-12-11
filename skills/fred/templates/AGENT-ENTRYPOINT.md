@@ -46,12 +46,15 @@ push, or deployment.
 
 | When needed | Document / relevant section | What it owns |
 | --- | --- | --- |
-| Choose work, inspect tracks or claims | [ROADMAP](../features/ROADMAP.md) | Scheduling, tracklines, prerequisites, next actions |
+| Choose work, inspect tracks or claims | [ROADMAP](../features/ROADMAP.md) | Scheduling, tracklines, prerequisites, next actions. Priority reshuffles stay here |
+| Signed product cut (optional) | [CURRENT-CUT](../features/CURRENT-CUT.md) when the project keeps one | What this release includes and defers. Agents may draft; the product owner signs |
+| In-force decisions (optional) | {{DECISIONS_ACTIVE_INDEX_OR_N_A}} | Decisions that still apply. Read this before a chronological dump; open individual records for the text |
 | **Status / “what’s left” for a human** | Prefer `fred-status` when installed; else [Status reports](#status-reports-roadmap--implementation) · [ROADMAP](../features/ROADMAP.md) | Plain-language posture + per-item name/id/state/done/left/unblocks — never bare FRED/OP codes |
 | **Review handoff / named FRED review** | Prefer `fred-review` when installed; else project review policy | Required corrections / Delivery gaps / Optional improvements |
 | Execute setup or shared delivery flows | [OPERATIONS](../features/OPERATIONS.md) | Task steps, pass conditions, results |
 | Specify a slice | [FRED template](../features/template.md) | Slice requirements and evidence shape |
-| Record a product/architecture decision (optional) | {{DECISIONS_DIR_OR_N_A}} — thin template: id, title, status, date, context, decision, consequences, links | Durable decisions when the project maintains them |
+| Record a decision (optional) | {{DECISIONS_DIR_OR_N_A}} | New id only after the ADR bar: cross-slice architecture, a release boundary, a security/compliance/regulatory constraint, or supersession. Status `proposed` \| `accepted` \| `superseded`. Set `supersedes` / `superseded_by` on replacement. Slice acknowledgments stay on the FRED Decision section |
+| External tracker (optional) | {{TRACKER_OR_N_A}} | Archive or derived-from mirror. Decision ids are allocated in the repo, then mirrored |
 | Understand/change system boundaries | {{ARCHITECTURE_DOC}} | Durable system boundaries and decisions |
 | Change domain data or shared interfaces | {{SCHEMA_OR_CONTRACT_DOC_OR_N_A}} | State ownership and canonical contracts |
 | Implement UI layout and states | {{DESIGN_DOC_OR_N_A}} | Design requirements |
@@ -62,8 +65,9 @@ push, or deployment.
 Load the relevant guide when its task arises. Guides own repeatable procedures;
 OPERATIONS owns outstanding tasks and results. Reuse existing docs and scripts.
 Use section links where useful. Routing summaries help select sources; read
-the source before relying on its contract. Avoid a separate index until scale
-or repeated discovery failures justify one.
+the source before relying on its contract. Avoid a separate guide index until
+scale or repeated discovery failures justify one. When the project keeps an
+in-force decision index, that index is the working set for decisions.
 
 When recurring procedures warrant optional project skills, list only available
 skills here with their trigger, invocation policy, and inputs/results. They

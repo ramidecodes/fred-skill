@@ -4,7 +4,7 @@ Works with Cursor, Claude Code, and Codex via the [skills CLI](https://github.co
 
 You describe what you want in plain language. An agent turns that into a scoped FRED and implements from that file. A roadmap groups implementation into tracks and optional **tracklines** (parallel claim boards); operations checklists capture setup and shared UX verification. Independent review can use a separate, more capable model when useful. All of it lives in the repo, next to the code.
 
-Linear, Notion, and Jira can still exist. For this slice of planning they are optional sources you cite as “derived from.” The documents the agent maintains and implements from are in git.
+Linear, Notion, and Jira can still exist. For this slice of planning they are optional sources you cite as “derived from,” and an optional historical mirror of decision records. Decision ids are allocated in the repo. The documents the agent maintains and implements from are in git.
 
 This package is methodology plus generators. It does not encode a product, cloud vendor, or app stack. The consuming project’s own agent entrypoint is the contract.
 
@@ -64,8 +64,18 @@ docs/
   database, and preview procedures. Load the relevant guide when needed.
 - **Architecture** owns durable boundaries and contracts. Update existing docs
   when implementation changes them; avoid duplicating code/generated schemas.
-- **FREDs** own slice requirements, authoritative lifecycle state, and local
-  evidence. ROADMAP summarizes them and schedules work.
+- **FREDs** own slice requirements, authoritative lifecycle state, local
+  evidence, and slice acknowledgments (Decision section). ROADMAP summarizes
+  them and schedules work. Priority reshuffles stay on the roadmap.
+- **Decision records** (`docs/decisions/`) are optional. A new id is for
+  cross-slice architecture, a release boundary, a security/compliance/
+  regulatory constraint, or supersession of a prior record. Supersession marks
+  the older file `superseded` and sets `superseded_by`. When the project keeps
+  an in-force index, agents read that before a full chronological dump.
+- **Current cut** (`docs/features/CURRENT-CUT.md`) is optional. It is the
+  living note of what this release includes and defers. Agents may draft it;
+  the product owner signs it. External trackers mirror these records; they
+  do not allocate decision ids.
 - **OPERATIONS** owns outstanding setup and combined UX verification. One flow
   may cover several FREDs; keep secrets out of documentation and evidence.
 - **Code** establishes runtime facts. Resolve discrepancies with requirements
@@ -249,7 +259,7 @@ $fred Migrate our index to tracks and collect pending setup/UX checks in OPERATI
 - `skills/fred-review/SKILL.md` guides independent review at handoff / named FRED review.
 - `skills/fred/references/` is detail (methodology, workflow, bootstrap, hosts) loaded when needed.
 - `skills/fred/templates/` is what gets copied into a consuming repo, then edited there
-  (includes optional `decision.md` for `docs/decisions/`).
+  (optional `decision.md` for `docs/decisions/`, optional `CURRENT-CUT.md` for a signed product cut).
 - `examples/` shows filled scheduling shape without encoding a real product.
 
 ## License

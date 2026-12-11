@@ -11,6 +11,17 @@
 Scheduling and readiness: [ROADMAP](./ROADMAP.md). Keep this path stable across
 Draft / Open / Implemented / Closed. Remove template instructions when filled.
 
+## Decision
+
+{{SLICE_ACKNOWLEDGMENT_OR_NONE}}
+
+<!-- Slice acknowledgments live here: the blocking question, the owner's
+answer, and the date. An optional confirmations log may point at this section.
+Allocate a docs/decisions/ record only when the ADR bar clears (cross-slice
+architecture, a release boundary, a security/compliance/regulatory constraint,
+or supersession of a prior record), and link it here after the id exists.
+Optional improvements become follow-up proposals. -->
+
 ## Goal and non-goals
 
 {{SCOPED_OUTCOME_AND_EXPLICIT_EXCLUSIONS}}
@@ -80,9 +91,6 @@ docs. Closed additionally requires applicable delivery/review evidence and a
 current global-check pass. A mock cannot prove an integrated outcome. Record
 preview versus production explicitly; tooling/libraries use relevant integration
 proof. Configuration blockers leave correct code Implemented; code defects reopen it.
-
-<!-- Add decisions/open questions only when needed. Record justified scope
-changes and source decisions; optional improvements become follow-up proposals. -->
 
 <!-- Optional Resume notes: include only when work stops unfinished or changes
 hands. Keep a concise current summary, not a session log:

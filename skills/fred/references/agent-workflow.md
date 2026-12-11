@@ -4,12 +4,22 @@
 
 Read the project contract, ROADMAP, and the named or highest-priority ready,
 unclaimed Open FRED in the requested or roadmap-designated active trackline.
-Use cross-trackline priority only when neither is designated. If that
-trackline has no eligible work, report its blocker rather than silently
-switching. Check implementation prerequisites, including explicitly agreed
-interfaces/fakes. Deepen Draft scope before coding. Claim work and record next
-action on the active claim board when coordinating concurrent implementation.
-Read only relevant architecture and procedure guides; discover missing pointers.
+When the project keeps `docs/features/CURRENT-CUT.md`, read that signed cut
+before choosing "next" so the pick matches what the owner signed. When it
+keeps an in-force decision index (for example `docs/decisions/ACTIVE.md`),
+read that index for decisions that still apply, then open individual records
+as needed. A full chronological decision list is history, not the working set.
+Use cross-trackline priority only when neither a FRED nor a trackline is
+designated. If that trackline has no eligible work, report its blocker rather
+than silently switching. Check implementation prerequisites, including
+explicitly agreed interfaces/fakes. Deepen Draft scope before coding. Claim
+work and record next action on the active claim board when coordinating
+concurrent implementation. Read only relevant architecture and procedure
+guides; discover missing pointers.
+
+Allocate a new decision id only after the ADR bar in
+[methodology.md](./methodology.md). Slice acknowledgments belong in the FRED
+Decision section. Priority reshuffles update ROADMAP and the current cut.
 
 For human roadmap / “what’s left” / dogfood questions, prefer available
 `fred-status` (or the entrypoint status contract) rather than dumping bare IDs.

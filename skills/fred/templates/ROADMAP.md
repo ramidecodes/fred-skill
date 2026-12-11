@@ -73,8 +73,12 @@ rather than inventing product rows.
 - An agreed contract plus explicitly allowed fake can enable parallel coding;
   name assumptions and the owner of real integration. Prerequisites need not
   be Closed. Setup needed for coding is an implementation prerequisite too.
-- Allocate IDs here; never reuse canceled/superseded IDs. Add a row and increment
-  the next unused ID. Keep source links and requirements in the FRED.
+- Allocate FRED IDs here; never reuse canceled/superseded IDs. Add a row and
+  increment the next unused ID. Keep source links and requirements in the FRED.
+- Priority and scheduling reshuffles update this roadmap and, when the project
+  keeps one, [CURRENT-CUT](./CURRENT-CUT.md). They are scheduling, not decision
+  records. A release-boundary change that clears the ADR bar is a decision
+  record first; this roadmap then cites it.
 - Mirror state transitions from the FRED. Keep paths stable and preserve history.
   Canceled/superseded work gets a disposition/replacement, not a false closure.
 - Implemented rows retain a date (in their FRED) and next action or delivery link.

@@ -92,10 +92,45 @@ not a fictitious successful closure.
 ## Living project knowledge
 
 Architecture owns durable boundaries, state ownership, schemas/interfaces, and
-important decisions. Update affected existing docs with the implementation.
-Label proposed future behavior; resolve deviations rather than blessing them
-after the fact. Link code/generated schema for detail already maintained there.
-Decision records are useful for consequential choices, not mandatory per slice.
+the contracts those boundaries imply. Update affected existing docs with the
+implementation. Label proposed future behavior; resolve deviations rather than
+blessing them after the fact. Link code/generated schema for detail already
+maintained there.
+
+### Optional decision records
+
+A project may skip `docs/decisions/` entirely. When it keeps decision records,
+allocate a new id only after the **ADR bar**. A slice can be specified,
+acknowledged, and implemented with no decision file.
+
+**ADR bar.** A new record is for one of these:
+
+1. **Cross-slice architecture** — a boundary or contract more than one FRED must share.
+2. **Release boundary** — what a release includes or cuts, as a durable line.
+3. **Security, compliance, or regulatory constraint** — including data-residency rules.
+4. **Explicit supersession** — this record replaces a prior decision record.
+
+Anything else stays off the decision sequence:
+
+- **Slice acknowledgment.** The blocking question, the owner's answer, and the date go in that FRED's Decision section. An optional confirmations log may point at that section so the question is not asked again. The log does not allocate decision ids.
+- **Scheduling.** Priority and claim reshuffles update ROADMAP and, when the project keeps one, the current-cut doc. Reordering work inside an agreed cut stays on those two files.
+
+**Numbering.** Scan existing decision files for the next unused id. Never reuse an id. Write the file as `proposed` and commit it before other docs cite the id. Notion, Linear, Jira, or any other tracker may mirror that id afterward. They are a historical mirror. They never choose the next id, and agents do not dual-write the allocation there.
+
+**Statuses.** `proposed` until the product owner accepts; then `accepted`. Agents may draft `proposed`. `superseded` means a later record replaced this one.
+
+**Supersession checklist.** When a new record replaces an older one:
+
+1. The new file lists `supersedes` (the prior id or ids) while it is still `proposed`.
+2. On acceptance, set the older file's status to `superseded` and set `superseded_by` to the new id.
+3. Both directions are required. A higher id or a later date does not retire the older file.
+4. A partial amendment names the clauses it replaces and states that the rest of the prior record stays in force. Leave that prior file `accepted` unless the whole record is replaced.
+
+**Active index.** Prefer an in-force index (for example `docs/decisions/ACTIVE.md`) over a full chronological dump when choosing what still applies. Open individual records for the text. Keep the chronological index as history.
+
+### Current cut (optional)
+
+`docs/features/CURRENT-CUT.md` is a living note of what this release includes and what it defers. Copy [templates/CURRENT-CUT.md](../templates/CURRENT-CUT.md) when the project wants one. Agents may draft it. It is in force when the product owner signs it. A release-boundary change that clears the ADR bar is also a decision record; the cut doc then cites that record. Day-to-day priority changes update the cut doc and ROADMAP only.
 
 The entrypoint routes to reusable guides only when needed. CI guides identify
 relevant workflows, local equivalents, run/log inspection, and rerun policies.

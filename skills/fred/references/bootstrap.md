@@ -38,7 +38,13 @@ From the scan, fill template placeholders honestly:
 - Optional thin root `AGENTS.md` pointer to the entrypoint (append; do not
   replace existing AGENTS content).
 - Optional `docs/decisions/` using `templates/decision.md` when the project
-  wants recorded decisions — do not invent product decision IDs.
+  wants recorded decisions. Leave the directory empty of product ids at
+  bootstrap. Number a record later only after the ADR bar in
+  [methodology.md](./methodology.md).
+- Optional `docs/features/CURRENT-CUT.md` from `templates/CURRENT-CUT.md` when
+  the project wants a living cut. Leave it unsigned until the product owner
+  signs. An in-force decision index (`docs/decisions/ACTIVE.md`) is also
+  optional; do not generate a chronological dump of invented decisions.
 
 Show the derived plan briefly when useful; then write only what is missing.
 
@@ -50,7 +56,8 @@ Show the derived plan briefly when useful; then write only what is missing.
 | `templates/feature.md` | `docs/features/template.md` |
 | `templates/ROADMAP.md` | `docs/features/ROADMAP.md` |
 | `templates/OPERATIONS.md` | `docs/features/OPERATIONS.md` |
-| `templates/decision.md` (optional) | `docs/decisions/` when the project wants recorded decisions — copy as needed; do not invent product decision IDs |
+| `templates/decision.md` (optional) | `docs/decisions/` when the project wants recorded decisions. Copy the blank seed only. Allocate an id later, after the ADR bar, from the next unused repo id. External trackers mirror that id; they do not choose it |
+| `templates/CURRENT-CUT.md` (optional) | `docs/features/CURRENT-CUT.md` when the project wants a living cut. Agents may draft; the product owner signs |
 
 Optional root AGENTS pointer:
 
@@ -78,10 +85,11 @@ FREDs from a codebase scan.
 
 The first requested slice uses the next unused ID (001 in a new project), has
 a ROADMAP row (and claim-board seed when tracklines apply), and stays Draft
-until implementation decisions are sufficiently resolved. Create its delivery
-items in OPERATIONS while specifying it. Stable paths cover all four states; no
-state-folder READMEs or extra counts are needed. All subsequent project work
-edits project copies, not these templates.
+until slice acknowledgments needed to implement are recorded on the FRED.
+Create its delivery items in OPERATIONS while specifying it. A decision file
+waits until a later choice clears the ADR bar. Stable paths cover all four
+states; no state-folder READMEs or extra counts are needed. All subsequent
+project work edits project copies, not these templates.
 
 ### Stop
 

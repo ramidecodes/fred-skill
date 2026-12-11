@@ -39,9 +39,18 @@ available `fred-review` (not part of specification).
    contracts, and constraints. Separate implemented facts from proposals.
 3. Identify consequential unknowns: permissions, data/state ownership, external
    behavior, compatibility, error recovery, and deployment/configuration needs.
-   For each blocking open decision, give context and suggestions (a
+   For each blocking open question, give context and suggestions (a
    recommendation plus tradeoffs), then require explicit user acknowledgment.
-   Progress on independent inspection while answers are pending.
+   Record that acknowledgment in the FRED Decision section: question, answer,
+   and date. An optional confirmations log may point at that section.
+   Allocate a `docs/decisions/` id only when the choice clears the ADR bar:
+   cross-slice architecture, a release boundary, a security/compliance/
+   regulatory constraint, or explicit supersession of a prior record. Number
+   it from the next unused id in the repo after the bar clears, and commit
+   that file before other docs cite it. External trackers may mirror the id;
+   they do not allocate it. On supersession, set the older file to
+   `superseded` and fill `superseded_by`. Progress on independent inspection
+   while answers are pending.
 4. Research genuinely uncertain contracts or integrations using the installed
    versions and relevant official sources. Record source links and assumptions;
    browsing documentation is not proof of a live integration. Avoid research
@@ -51,11 +60,12 @@ available `fred-review` (not part of specification).
    respect the user's scope before expanding into a product-wide backlog.
 
 Straightforward requests need no mandatory interview. Use stated assumptions
-for low-impact choices; unresolved decisions that materially change the
-implementation keep the FRED Draft with the open questions recorded there.
-Do not invent answers, invent a separate decision lifecycle stage, or treat
-silence as approval. Draft → Open requires explicit user acknowledgment of
-every blocking open decision.
+for low-impact choices; unresolved questions that materially change the
+implementation keep the FRED Draft with the open questions recorded in its
+Decision section. Record the owner's answer there when it arrives. A slice
+acknowledgment does not start a parallel decision-record lifecycle. Draft →
+Open requires explicit user acknowledgment of every blocking open question.
+Silence is not approval, and an invented answer is not an acknowledgment.
 
 When the runtime can spawn subagents, use multiple in parallel for complex
 specification work: researching distinct contracts, inspecting separate code
@@ -101,8 +111,10 @@ skill.
 Write or update the FRED and synchronize ROADMAP and applicable OPERATIONS
 links. Keep paths stable. Mark Open only when scope/contracts and local
 acceptance are sufficiently defined under project rules and every blocking
-open decision has explicit user acknowledgment; otherwise retain Draft with
-the exact unresolved question, suggested options, and next action. An Open
+open question has an explicit user acknowledgment in the Decision section;
+otherwise retain Draft with the exact unresolved question, suggested options,
+and next action. When an acknowledgment also clears the ADR bar, link the
+decision record after its id exists in the repo. An Open
 slice may still be blocked by an explicit prerequisite. Planning-only
 Draft → Open does not require running code checks or claim
 implementation/verification success.

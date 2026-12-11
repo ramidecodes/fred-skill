@@ -66,12 +66,18 @@ the user invoked the skill.
   boundaries and coordinate shared interfaces/migrations. Label fakes; they
   cannot establish live compatibility or an integrated outcome promised by scope.
 - Resolve routine implementation choices from the project. Record consequential
-  discoveries and justified specification changes. When a product decision
+  discoveries and justified specification changes. When a product question
   blocks only the claimed slice, give context and suggestions (recommendation
-  plus tradeoffs) and require explicit user acknowledgment; record the decision
-  in the FRED. Do not reopen the full create-fred interview or invent a
-  separate decision lifecycle stage. Do not expand into adjacent features
-  without user scope.
+  plus tradeoffs) and require explicit user acknowledgment. Record that
+  acknowledgment in the FRED Decision section. When the same choice changes
+  the product cut, cross-slice architecture, a security/compliance/regulatory
+  constraint, or supersedes a prior decision record, draft a decision record
+  after the acknowledgment and only once the ADR bar clears. Number it in the
+  repo, set `supersedes` / `superseded_by` when replacing an older record, and
+  cite it from the FRED and from CURRENT-CUT when the cut changed. Scheduling
+  reshuffles update ROADMAP and CURRENT-CUT when the project keeps one. Do not
+  reopen the full create-fred interview or give every acknowledgment its own
+  decision id. Do not expand into adjacent features without user scope.
 - Update tasks and criteria as work proceeds. Update affected durable architecture
   and reusable procedure guides with changed contracts/boundaries/procedures.
 - Keep necessary behavioral verification with implementation, including relevant

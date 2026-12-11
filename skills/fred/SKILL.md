@@ -35,7 +35,11 @@ skill.
    `docs/agent-guides/00-AGENT-ENTRYPOINT.md`, following applicable `AGENTS.md`
    instructions and README pointers. Follow the project's documented workflow.
 2. For planning, implementation, or “what next,” read
-   `docs/features/ROADMAP.md` and the relevant FRED. For setup or delivery
+   `docs/features/ROADMAP.md` and the relevant FRED. When the project keeps
+   `docs/features/CURRENT-CUT.md`, read that signed cut before choosing work.
+   When it keeps an in-force decision index (for example
+   `docs/decisions/ACTIVE.md`), read that index for decisions that still
+   apply; open individual records as needed. For setup or delivery
    verification, also read the linked items in `docs/features/OPERATIONS.md`.
 3. Load architecture and procedure guides relevant to the task through those
    pointers. Route by task, document responsibility, and section; read the
@@ -54,11 +58,18 @@ their contract until migration is requested; do not silently reorganize them.
 
 | Document | Owns |
 | --- | --- |
-| Product / architecture | Intent, durable boundaries, contracts, decisions |
+| Product / architecture | Intent, durable boundaries, contracts |
 | Agent entrypoint / guides | Project workflow, commands, environment procedures |
-| FRED | Slice scope, criteria, authoritative lifecycle state, evidence |
+| FRED | Slice scope, criteria, authoritative lifecycle state, evidence, and slice acknowledgments (Decision section) |
+| Decision records (optional) | Choices that clear the ADR bar: cross-slice architecture, a release boundary, a security/compliance/regulatory constraint, or explicit supersession of a prior record |
+| Current cut (optional) | What the current release includes and defers. Agents may draft; the product owner signs |
 | ROADMAP | Stable IDs, tracks/tracklines, priority, dependency and state summaries, claim boards, next actions |
 | OPERATIONS | Setup tasks and shared delivery flows, their status and evidence |
+
+Slice acknowledgments stay on the FRED. A decision id is allocated only after
+the ADR bar in [references/methodology.md](references/methodology.md). Priority
+and scheduling reshuffles update ROADMAP and, when present, the current cut.
+External trackers may mirror a repo id; they do not allocate one.
 
 Code establishes runtime facts. Resolve discrepancies with intended contracts;
 do not rewrite architecture or acceptance merely to justify incorrect code.
@@ -129,8 +140,11 @@ an integrated outcome promised by the slice.
 Planning and state details: [references/methodology.md](references/methodology.md).
 Implementation, review, and sign-off: [references/agent-workflow.md](references/agent-workflow.md).
 Hosts, subagents, and models: [references/hosts-and-subagents.md](references/hosts-and-subagents.md).
-Optional decision seed: [templates/decision.md](templates/decision.md) (copy to
-`docs/decisions/` when the project wants recorded decisions).
+Optional seeds, copied only when the project wants them:
+[templates/decision.md](templates/decision.md) (`docs/decisions/`) and
+[templates/CURRENT-CUT.md](templates/CURRENT-CUT.md)
+(`docs/features/CURRENT-CUT.md`). Number a decision only after the ADR bar.
+Supersession sets the older file to `superseded` and fills `superseded_by`.
 
 ## Delivery and documentation
 
@@ -176,9 +190,10 @@ browsing: check installed versions and relevant official docs, and record
 blocked live probes. Label fixtures. Keep secrets out of specs and evidence.
 
 Bootstrap (`/init`) creates an entrypoint, FRED template, ROADMAP (with
-trackline seed), and OPERATIONS, plus an optional root AGENTS pointer —
-scan → propose → write; see bootstrap guidance. Migration is explicit and
-preserves existing scope, IDs, history, and verification evidence.
+trackline seed), and OPERATIONS, plus an optional root AGENTS pointer.
+Current-cut and decision seeds stay optional. Scan → propose → write; see
+bootstrap guidance. Migration is explicit and preserves existing scope, IDs,
+history, and verification evidence.
 
 ## Optional companion skills
 
